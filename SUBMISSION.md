@@ -1,8 +1,8 @@
 # Submission
 
-- Name:
-- Submission date (YYYY-MM-DD):
-- Hours actually spent:
+- Name: Sohan
+- Submission date (YYYY-MM-DD): 2026-12-07
+- Hours actually spent: 7 hours
 - Repository / how to run it: Run `npm install`, copy `.env.example` to `.env`, set the two keys, then `npm start`. The rest is in `README.md`.
 
 ## 1. Understanding the request
