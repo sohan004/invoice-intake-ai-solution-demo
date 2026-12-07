@@ -1,0 +1,26 @@
+{
+  "name": "invoice-intake",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Reads supplier invoices with an LLM, verifies them and registers them in the accounting system",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "build": "npm run build -w frontend && npm run build -w backend",
+    "mock-api": "python3 mock-api/accounting_api.py || python mock-api/accounting_api.py",
+    "start": "npm run build && concurrently --kill-others --names api,app \"npm run mock-api\" \"npm run start:prod -w backend\"",
+    "dev": "concurrently --kill-others --names api,backend,frontend \"npm run mock-api\" \"npm run start:dev -w backend\" \"npm run dev -w frontend\"",
+    "test": "npm test -w backend",
+    "test:e2e": "npm run test:e2e -w backend",
+    "lint": "npm run lint -w backend && npm run typecheck -w frontend"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}
